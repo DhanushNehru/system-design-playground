@@ -1,0 +1,18 @@
+name: Demo idea or demo bug
+description: Propose a new runnable demo, or report a problem with an existing one
+labels: ["enhancement"]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: Which concept?
+      placeholder: "e.g. 25 Replication"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the demo show?
+      description: "Reminder: Python, standard library only, no network, under about 150 lines, with tests."
+    validations:
+      required: true
