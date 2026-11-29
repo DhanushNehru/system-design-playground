@@ -67,12 +67,12 @@ def rewrite_links(text, page):
 
 def quizify(text):
     """Turn **Q: ...** / A: ... pairs in the interview section into collapsible blocks."""
-    m = re.search(r"^## \d+\. Common interview questions\n(.*?)(?=^## )", text, re.S | re.M)
+    m = re.search(r"^## (\d+)\. Common interview questions\n(.*?)(?=^## )", text, re.S | re.M)
     if not m:
         return text
-    body = m.group(1)
+    body = m.group(2)
     chunks = re.split(r"\n?\*\*Q: ", body)
-    out = ["## Common interview questions\n\n*Tap a question to reveal the answer.*\n"]
+    out = ["## " + m.group(1) + ". Common interview questions\n\n*Tap a question to reveal the answer.*\n"]
     for chunk in chunks[1:]:
         question, sep, rest = chunk.partition("**")
         if not sep:
@@ -113,11 +113,17 @@ def demo_section(c):
     parts = [
         "## Demo source",
         "",
-        "This concept has a small runnable demo. It is plain Python (standard library only) and prints a before/after comparison. Time is simulated, so it runs instantly.",
+        "This concept has a small runnable demo. It is plain Python (standard library only) and prints a before/after comparison. Press the button under the code to run it here.",
         "",
         fence + "python",
         code,
         fence,
+        "",
+        '<div class="sdp-run">',
+        '<button type="button" class="sdp-run-btn">&#9654; Run demo in your browser</button>',
+        '<span class="sdp-run-note">Runs Python in your browser with Pyodide. The first run downloads about 10 MB.</span>',
+        '<pre class="sdp-run-out" hidden></pre>',
+        "</div>",
         "",
         "Run it locally:",
         "",
