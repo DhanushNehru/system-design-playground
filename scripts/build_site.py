@@ -111,7 +111,7 @@ def demo_section(c):
     code = (c["folder"] / "demo.py").read_text(encoding="utf-8").rstrip()
     fence = "```"
     parts = [
-        "## Try the demo",
+        "## Demo source",
         "",
         "This concept has a small runnable demo. It is plain Python (standard library only) and prints a before/after comparison. Time is simulated, so it runs instantly.",
         "",
