@@ -29,6 +29,12 @@
   </tr>
 </table>
 
+<br>
+
+[![Watch the video on YouTube](https://img.youtube.com/vi/a0uk-OWLVQU/maxresdefault.jpg)](https://youtu.be/a0uk-OWLVQU)
+
+**Watch the full video on YouTube**
+
 </div>
 
 ---
