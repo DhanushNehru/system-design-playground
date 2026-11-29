@@ -1,0 +1,73 @@
+site_name: System Design Playground
+site_description: Learn 50 system design concepts in plain English, with diagrams and runnable demos.
+site_url: https://dhanushnehru.github.io/system-design-playground/
+repo_url: https://github.com/DhanushNehru/system-design-playground
+repo_name: DhanushNehru/system-design-playground
+docs_dir: site_docs
+edit_uri: ""
+copyright: MIT &copy; Dhanush Nehru
+
+theme:
+  name: material
+  language: en
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - navigation.sections
+    - toc.follow
+    - content.tooltips
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+plugins:
+  - search:
+      lang: en
+
+extra_css:
+  - assets/sdp.css
+
+extra_javascript:
+  - assets/sdp.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/DhanushNehru/system-design-playground
+      name: Star on GitHub
+    - icon: fontawesome/brands/x-twitter
+      link: https://x.com/intent/follow?screen_name=Dhanush_Nehru
+      name: Follow on X
