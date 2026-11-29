@@ -2,6 +2,8 @@
 
 Learn system design the easy way: 50 concepts explained in plain English, with diagrams, interview questions and small runnable demos.
 
+**Read it as a website: [dhanushnehru.github.io/system-design-playground](https://dhanushnehru.github.io/system-design-playground/)** - same content, with search, progress tracking and tap-to-reveal interview answers.
+
 This repo is the companion to the video **"50 System Design Concepts Every Engineer Must Know (AI Era)"**. The numbers below match the video.
 
 **New here? Start with [easy/01-client-server](easy/01-client-server/README.md)** and follow the "Next" link at the bottom of each page.

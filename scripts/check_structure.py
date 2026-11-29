@@ -33,8 +33,8 @@ def main() -> int:
             errors.append(f"{folder.relative_to(ROOT)}: demo.py and test_demo.py must come as a pair")
     # relative links in all markdown files must point to real files
     for md in ROOT.rglob("*.md"):
-        if ".git" in md.parts:
-            continue
+        if ".git" in md.parts or md.parts[len(ROOT.parts)] in ("site_docs", "public"):
+            continue  # generated website files, not repo sources
         for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", md.read_text(encoding="utf-8")):
             if target.startswith(("http", "mailto:")) or target.startswith("../../issues") or "labels/" in target:
                 continue
