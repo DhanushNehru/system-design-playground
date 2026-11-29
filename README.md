@@ -8,6 +8,8 @@ This repo is the companion to the video **"50 System Design Concepts Every Engin
 
 **New here? Start with [easy/01-client-server](easy/01-client-server/README.md)** and follow the "Next" link at the bottom of each page.
 
+Look up unfamiliar terms in the [system design glossary](GLOSSARY.md).
+
 ## How to use this repo
 
 1. Watch the video, or just read. Each concept has its own folder with a `README.md`.
