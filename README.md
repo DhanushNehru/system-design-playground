@@ -1,107 +1,217 @@
+<div align="center">
+
 # System Design Playground
 
-Learn system design the easy way: 50 concepts explained in plain English, with diagrams, interview questions and small runnable demos.
+**Learn system design the easy way: 50 concepts in plain English, with diagrams, interview questions and runnable demos.**
 
-**Read it as a website: [dhanushnehru.github.io/system-design-playground](https://dhanushnehru.github.io/system-design-playground/)** - same content, with search, progress tracking and tap-to-reveal interview answers.
+[![Tests](https://github.com/DhanushNehru/system-design-playground/actions/workflows/tests.yml/badge.svg)](https://github.com/DhanushNehru/system-design-playground/actions/workflows/tests.yml)
+[![Site](https://github.com/DhanushNehru/system-design-playground/actions/workflows/site.yml/badge.svg)](https://github.com/DhanushNehru/system-design-playground/actions/workflows/site.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Concepts](https://img.shields.io/badge/concepts-50-8250df.svg)](#the-50-concepts)
+[![Runnable demos](https://img.shields.io/badge/runnable%20demos-22-2da44e.svg)](#run-the-demos)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-This repo is the companion to the video **"50 System Design Concepts Every Engineer Must Know (AI Era)"**. The numbers below match the video.
+[**Open the website**](https://dhanushnehru.github.io/system-design-playground/) · [Start with concept 1](easy/01-client-server/README.md) · [Capstone](capstone/ai-chat-app/README.md) · [Report an issue](../../issues/new/choose) · [Contribute](CONTRIBUTING.md)
 
-**New here? Start with [easy/01-client-server](easy/01-client-server/README.md)** and follow the "Next" link at the bottom of each page.
+<a href="https://dhanushnehru.github.io/system-design-playground/">
+  <img src="docs/assets/1-site-home.png" alt="System Design Playground website home page with the 50-concept index" width="860">
+</a>
 
-## How to use this repo
+</div>
 
-1. Watch the video, or just read. Each concept has its own folder with a `README.md`.
-2. Every concept page has the same nine parts: a one-line definition, an everyday analogy, a diagram, how it works, trade-offs, a real-world example, an AI-era note, three interview questions with short answers, and links to the previous and next concept.
-3. Where a small demo helps, the folder also has `demo.py` and `test_demo.py`.
-4. When you are done with Easy and Medium, try the [capstone](capstone/ai-chat-app/README.md), which combines 17 concepts into one AI chat app design.
+---
 
-Diagrams use [Mermaid](https://mermaid.js.org/), which GitHub shows automatically.
+## Overview
 
-## The 50 concepts
+System Design Playground is a free, open source course on system design. It is the companion to the video **"50 System Design Concepts Every Engineer Must Know (AI Era)"**, and the concept numbers match the video.
 
-| # | Concept | Level | Demo |
-|---|---------|-------|------|
-| 1 | [Client and server](easy/01-client-server/README.md) | Easy | No |
-| 2 | [DNS](easy/02-dns/README.md) | Easy | No |
-| 3 | [TCP and UDP](easy/03-tcp-udp/README.md) | Easy | No |
-| 4 | [HTTP and HTTPS](easy/04-http-https/README.md) | Easy | No |
-| 5 | [APIs](easy/05-apis/README.md) | Easy | No |
-| 6 | [API styles (REST, GraphQL, gRPC)](easy/06-api-styles/README.md) | Easy | No |
-| 7 | [Real-time connections (WebSockets)](easy/07-websockets/README.md) | Easy | No |
-| 8 | [Latency and throughput](easy/08-latency-throughput/README.md) | Easy | No |
-| 9 | [Back-of-the-envelope math](easy/09-back-of-envelope/README.md) | Easy | Yes |
-| 10 | [Proxies (forward and reverse)](easy/10-proxies/README.md) | Easy | No |
-| 11 | [Vertical and horizontal scaling](medium/11-scaling/README.md) | Medium | No |
-| 12 | [Load balancers](medium/12-load-balancers/README.md) | Medium | Yes |
-| 13 | [Load balancing algorithms](medium/13-load-balancing-algorithms/README.md) | Medium | Yes |
-| 14 | [Stateless services](medium/14-stateless-services/README.md) | Medium | No |
-| 15 | [CDN](medium/15-cdn/README.md) | Medium | No |
-| 16 | [Caching](medium/16-caching/README.md) | Medium | Yes |
-| 17 | [Cache strategies](medium/17-cache-strategies/README.md) | Medium | Yes |
-| 18 | [Cache eviction and TTL](medium/18-cache-eviction-ttl/README.md) | Medium | Yes |
-| 19 | [Rate limiting](medium/19-rate-limiting/README.md) | Medium | Yes |
-| 20 | [API gateway](medium/20-api-gateway/README.md) | Medium | No |
-| 21 | [Autoscaling](medium/21-autoscaling/README.md) | Medium | No |
-| 22 | [SQL and NoSQL](medium/22-sql-nosql/README.md) | Medium | No |
-| 23 | [ACID](medium/23-acid/README.md) | Medium | No |
-| 24 | [Indexes](medium/24-indexes/README.md) | Medium | Yes |
-| 25 | [Replication](medium/25-replication/README.md) | Medium | No |
-| 26 | [Object storage](medium/26-object-storage/README.md) | Medium | No |
-| 27 | [Search indexes (inverted index)](medium/27-search-indexes/README.md) | Medium | Yes |
-| 28 | [Monolith and microservices](medium/28-monolith-microservices/README.md) | Medium | No |
-| 29 | [Message queues](medium/29-message-queues/README.md) | Medium | Yes |
-| 30 | [Authentication and authorization](medium/30-authn-authz/README.md) | Medium | No |
-| 31 | [Sharding](hard/31-sharding/README.md) | Hard | Yes |
-| 32 | [Consistent hashing](hard/32-consistent-hashing/README.md) | Hard | Yes |
-| 33 | [CAP theorem](hard/33-cap-theorem/README.md) | Hard | No |
-| 34 | [Consistency models](hard/34-consistency-models/README.md) | Hard | Yes |
-| 35 | [Denormalization](hard/35-denormalization/README.md) | Hard | No |
-| 36 | [Pub/sub and event-driven design](hard/36-pubsub-event-driven/README.md) | Hard | Yes |
-| 37 | [Batch and stream processing](hard/37-batch-stream/README.md) | Hard | No |
-| 38 | [Service discovery](hard/38-service-discovery/README.md) | Hard | No |
-| 39 | [Idempotency](hard/39-idempotency/README.md) | Hard | Yes |
-| 40 | [Retries, backoff and circuit breakers](hard/40-retries-circuit-breakers/README.md) | Hard | Yes |
-| 41 | [Distributed transactions and sagas](hard/41-sagas/README.md) | Hard | Yes |
-| 42 | [Consensus and leader election](hard/42-consensus-leader-election/README.md) | Hard | Yes |
-| 43 | [High availability and failover](hard/43-high-availability-failover/README.md) | Hard | No |
-| 44 | [Observability (logs, metrics, traces)](hard/44-observability/README.md) | Hard | No |
-| 45 | [Encryption and secrets](hard/45-encryption-secrets/README.md) | Hard | No |
-| 46 | [Least privilege and defence in depth](hard/46-least-privilege-defence-in-depth/README.md) | Hard | No |
-| 47 | [Embeddings and vector databases](hard/47-embeddings-vector-db/README.md) | Hard | Yes |
-| 48 | [RAG (retrieval-augmented generation)](hard/48-rag/README.md) | Hard | Yes |
-| 49 | [Serving AI models](hard/49-serving-ai-models/README.md) | Hard | Yes |
-| 50 | [AI agents](hard/50-ai-agents/README.md) | Hard | Yes |
+Every concept follows the same nine-part page, so you always know where to look:
 
-## Capstone
+1. One-line definition
+2. Everyday analogy
+3. Diagram (Mermaid, rendered by GitHub)
+4. How it works
+5. Trade-offs
+6. Real-world example
+7. AI-era note
+8. Three interview questions with short answers
+9. Links to the previous and next concept
 
-[Design an AI chat app](capstone/ai-chat-app/README.md): a walkthrough that uses 17 of the concepts above, with a Mermaid architecture diagram.
+Where a small demo helps, the concept folder also has a `demo.py` that prints a before/after result, plus its unit tests.
 
-## How to run the demos
+## Highlights
 
-You need Python 3.10 or newer. The demos use only the standard library, need no network and no API keys.
+| | |
+|---|---|
+| **50 concepts** | Easy (1-10), Medium (11-30) and Hard (31-50), from client and server to consensus, RAG and AI agents. |
+| **22 runnable demos** | Pure Python standard library. No network, no API keys, no dependencies. |
+| **In-browser demos** | The website runs each demo in your browser with Pyodide. Nothing to install. |
+| **Interview practice** | Three questions per concept, with tap-to-reveal answers on the website. |
+| **Progress tracking** | Mark concepts as done. Saved in your browser, no account needed. |
+| **Capstone** | [Design an AI chat app](capstone/ai-chat-app/README.md) using 17 of the concepts. |
+| **Tested** | Every demo has unit tests that run in CI on each push. |
+
+## Live website
+
+The same content is available as a searchable site: **[dhanushnehru.github.io/system-design-playground](https://dhanushnehru.github.io/system-design-playground/)**. It is built from the markdown in this repo, so every page has an "Edit this page on GitHub" link.
+
+<div align="center">
+  <img src="docs/assets/2-site-concept.png" alt="A concept page showing the definition, analogy, rendered diagram and table of contents" width="860">
+</div>
+
+## Quick start
+
+Read online, or work through it locally:
 
 ```bash
-cd medium/19-rate-limiting
+git clone https://github.com/DhanushNehru/system-design-playground.git
+cd system-design-playground
+```
+
+New here? Start with [easy/01-client-server](easy/01-client-server/README.md) and follow the "Next" link at the bottom of each page. When you finish Easy and Medium, try the [capstone](capstone/ai-chat-app/README.md).
+
+## Run the demos
+
+Requirements: Python 3.10 or newer. No other dependencies.
+
+```bash
+cd medium/16-caching
 python demo.py                  # prints a before/after
 python -m unittest test_demo    # runs that demo's tests
 ```
 
-To run every demo's tests at once from the repo root:
+Example output from the caching demo:
+
+```text
+Without cache: 500 ms
+With cache   : 157 ms
+Speed-up     : 3.2x
+```
+
+Run every demo's tests from the repo root:
 
 ```bash
 python scripts/run_all_tests.py
 ```
 
-The same script runs on every push through GitHub Actions.
+## The 50 concepts
+
+<details open>
+<summary><b>Easy (1-10)</b></summary>
+
+| # | Concept | Demo |
+|---|---------|------|
+| 1 | [Client and server](easy/01-client-server/README.md) | |
+| 2 | [DNS](easy/02-dns/README.md) | |
+| 3 | [TCP and UDP](easy/03-tcp-udp/README.md) | |
+| 4 | [HTTP and HTTPS](easy/04-http-https/README.md) | |
+| 5 | [APIs](easy/05-apis/README.md) | |
+| 6 | [API styles (REST, GraphQL, gRPC)](easy/06-api-styles/README.md) | |
+| 7 | [Real-time connections (WebSockets)](easy/07-websockets/README.md) | |
+| 8 | [Latency and throughput](easy/08-latency-throughput/README.md) | |
+| 9 | [Back-of-the-envelope math](easy/09-back-of-envelope/README.md) | ✅ |
+| 10 | [Proxies (forward and reverse)](easy/10-proxies/README.md) | |
+
+</details>
+
+<details>
+<summary><b>Medium (11-30)</b></summary>
+
+| # | Concept | Demo |
+|---|---------|------|
+| 11 | [Vertical and horizontal scaling](medium/11-scaling/README.md) | |
+| 12 | [Load balancers](medium/12-load-balancers/README.md) | ✅ |
+| 13 | [Load balancing algorithms](medium/13-load-balancing-algorithms/README.md) | ✅ |
+| 14 | [Stateless services](medium/14-stateless-services/README.md) | |
+| 15 | [CDN](medium/15-cdn/README.md) | |
+| 16 | [Caching](medium/16-caching/README.md) | ✅ |
+| 17 | [Cache strategies](medium/17-cache-strategies/README.md) | ✅ |
+| 18 | [Cache eviction and TTL](medium/18-cache-eviction-ttl/README.md) | ✅ |
+| 19 | [Rate limiting](medium/19-rate-limiting/README.md) | ✅ |
+| 20 | [API gateway](medium/20-api-gateway/README.md) | |
+| 21 | [Autoscaling](medium/21-autoscaling/README.md) | |
+| 22 | [SQL and NoSQL](medium/22-sql-nosql/README.md) | |
+| 23 | [ACID](medium/23-acid/README.md) | |
+| 24 | [Indexes](medium/24-indexes/README.md) | ✅ |
+| 25 | [Replication](medium/25-replication/README.md) | |
+| 26 | [Object storage](medium/26-object-storage/README.md) | |
+| 27 | [Search indexes (inverted index)](medium/27-search-indexes/README.md) | ✅ |
+| 28 | [Monolith and microservices](medium/28-monolith-microservices/README.md) | |
+| 29 | [Message queues](medium/29-message-queues/README.md) | ✅ |
+| 30 | [Authentication and authorization](medium/30-authn-authz/README.md) | |
+
+</details>
+
+<details>
+<summary><b>Hard (31-50)</b></summary>
+
+| # | Concept | Demo |
+|---|---------|------|
+| 31 | [Sharding](hard/31-sharding/README.md) | ✅ |
+| 32 | [Consistent hashing](hard/32-consistent-hashing/README.md) | ✅ |
+| 33 | [CAP theorem](hard/33-cap-theorem/README.md) | |
+| 34 | [Consistency models](hard/34-consistency-models/README.md) | ✅ |
+| 35 | [Denormalization](hard/35-denormalization/README.md) | |
+| 36 | [Pub/sub and event-driven design](hard/36-pubsub-event-driven/README.md) | ✅ |
+| 37 | [Batch and stream processing](hard/37-batch-stream/README.md) | |
+| 38 | [Service discovery](hard/38-service-discovery/README.md) | |
+| 39 | [Idempotency](hard/39-idempotency/README.md) | ✅ |
+| 40 | [Retries, backoff and circuit breakers](hard/40-retries-circuit-breakers/README.md) | ✅ |
+| 41 | [Distributed transactions and sagas](hard/41-sagas/README.md) | ✅ |
+| 42 | [Consensus and leader election](hard/42-consensus-leader-election/README.md) | ✅ |
+| 43 | [High availability and failover](hard/43-high-availability-failover/README.md) | |
+| 44 | [Observability (logs, metrics, traces)](hard/44-observability/README.md) | |
+| 45 | [Encryption and secrets](hard/45-encryption-secrets/README.md) | |
+| 46 | [Least privilege and defence in depth](hard/46-least-privilege-defence-in-depth/README.md) | |
+| 47 | [Embeddings and vector databases](hard/47-embeddings-vector-db/README.md) | ✅ |
+| 48 | [RAG (retrieval-augmented generation)](hard/48-rag/README.md) | ✅ |
+| 49 | [Serving AI models](hard/49-serving-ai-models/README.md) | ✅ |
+| 50 | [AI agents](hard/50-ai-agents/README.md) | ✅ |
+
+</details>
+
+## Capstone
+
+[Design an AI chat app](capstone/ai-chat-app/README.md) is a walkthrough that combines 17 of the concepts above into one architecture, with a Mermaid diagram.
+
+## Repository layout
+
+```text
+.
+├── easy/                 # Concepts 1-10
+├── medium/               # Concepts 11-30
+├── hard/                 # Concepts 31-50
+├── capstone/ai-chat-app/ # End-to-end design walkthrough
+├── scripts/              # Test runner, structure check, website build
+├── site/                 # Website configuration
+├── docs/assets/          # Images used in this README
+├── .github/              # CI workflows, issue forms, templates
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+└── LICENSE
+```
+
+Each concept folder holds a `README.md` and, where there is a demo, `demo.py` and `test_demo.py`.
 
 ## Contributing
 
-Fixes and new ideas are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to see how to fix a concept or add a demo, and check the [open issues](../../issues) for good first issues.
+Contributions are welcome, from typo fixes to new demos.
+
+- Browse the [open issues](../../issues) and pick one labelled `good first issue` or `help wanted`.
+- Spot something wrong? Open a [concept fix](../../issues/new/choose).
+- Want to add a demo? Use the demo request form. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+- Every page on the [website](https://dhanushnehru.github.io/system-design-playground/) has an "Edit this page on GitHub" link.
+
+If this helps you, please star the repo. It helps other people find it.
 
 ## Accuracy
 
-These pages simplify on purpose. Real systems differ in the details, so words like "often" and "usually" appear a lot. If you spot something wrong or unclear, please open an issue.
+These pages simplify on purpose. Real systems differ in the details, so words like "often" and "usually" appear a lot. If you find a mistake, please open an issue.
+
+## Author
+
+Built by [Dhanush Nehru](https://github.com/DhanushNehru). Follow on [X](https://x.com/Dhanush_Nehru).
 
 ## License
 
-[MIT](LICENSE) © Dhanush Nehru
+Released under the [MIT License](LICENSE).
