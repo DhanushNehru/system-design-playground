@@ -1,0 +1,79 @@
+/* System Design Playground site tweaks */
+
+.sdp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.4rem 0 1rem;
+}
+
+.sdp-badge {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 1rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fff;
+  vertical-align: middle;
+}
+
+.sdp-easy { background: #2e7d32; }
+.sdp-medium { background: #ef6c00; }
+.sdp-hard { background: #c62828; }
+.sdp-demo { background: #6a3df0; }
+.sdp-capstone { background: #00838f; }
+
+.sdp-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 1rem;
+  padding: 0.15rem 0.6rem;
+}
+
+.sdp-edit {
+  font-size: 0.75rem;
+}
+
+.sdp-summary {
+  font-weight: 700;
+}
+
+.sdp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.sdp-filters button {
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  background: transparent;
+  color: var(--md-default-fg-color);
+  border-radius: 1rem;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.sdp-filters button.active {
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: #fff;
+}
+
+#sdp-table .sdp-done-cell {
+  color: #2e7d32;
+  font-weight: 700;
+  min-width: 1em;
+}
+
+.md-typeset .sdp-meta a {
+  color: var(--md-accent-fg-color);
+}
