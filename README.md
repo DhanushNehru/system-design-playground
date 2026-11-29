@@ -1,21 +1,33 @@
 <div align="center">
 
-# System Design Playground
+# 🧭 System Design Playground
 
 **Learn system design the easy way: 50 concepts in plain English, with diagrams, interview questions and runnable demos.**
 
-[![Tests](https://github.com/DhanushNehru/system-design-playground/actions/workflows/tests.yml/badge.svg)](https://github.com/DhanushNehru/system-design-playground/actions/workflows/tests.yml)
-[![Site](https://github.com/DhanushNehru/system-design-playground/actions/workflows/site.yml/badge.svg)](https://github.com/DhanushNehru/system-design-playground/actions/workflows/site.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Concepts](https://img.shields.io/badge/concepts-50-8250df.svg)](#the-50-concepts)
-[![Runnable demos](https://img.shields.io/badge/runnable%20demos-22-2da44e.svg)](#run-the-demos)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+<br>
 
-[**Open the website**](https://dhanushnehru.github.io/system-design-playground/) · [Start with concept 1](easy/01-client-server/README.md) · [Capstone](capstone/ai-chat-app/README.md) · [Report an issue](../../issues/new/choose) · [Contribute](CONTRIBUTING.md)
+[![Stars](https://img.shields.io/github/stars/DhanushNehru/system-design-playground?style=for-the-badge&logo=github&color=f5b301)](https://github.com/DhanushNehru/system-design-playground/stargazers)
+[![Forks](https://img.shields.io/github/forks/DhanushNehru/system-design-playground?style=for-the-badge&logo=github&color=8250df)](https://github.com/DhanushNehru/system-design-playground/network/members)
+[![Issues](https://img.shields.io/github/issues/DhanushNehru/system-design-playground?style=for-the-badge&color=e5534b)](https://github.com/DhanushNehru/system-design-playground/issues)
+[![License](https://img.shields.io/github/license/DhanushNehru/system-design-playground?style=for-the-badge&color=2da44e)](LICENSE)
 
-<a href="https://dhanushnehru.github.io/system-design-playground/">
-  <img src="docs/assets/1-site-home.png" alt="System Design Playground website home page with the 50-concept index" width="860">
-</a>
+[![Tests](https://img.shields.io/github/actions/workflow/status/DhanushNehru/system-design-playground/tests.yml?branch=main&label=tests&logo=githubactions&logoColor=white)](https://github.com/DhanushNehru/system-design-playground/actions/workflows/tests.yml)
+[![Last commit](https://img.shields.io/github/last-commit/DhanushNehru/system-design-playground?color=0969da)](https://github.com/DhanushNehru/system-design-playground/commits/main)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white)](#run-the-demos)
+[![Concepts](https://img.shields.io/badge/concepts-50-8250df)](#the-50-concepts)
+[![Demos](https://img.shields.io/badge/runnable%20demos-22-2da44e)](#run-the-demos)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4)](CONTRIBUTING.md)
+
+[**Website**](https://dhanushnehru.github.io/system-design-playground/) · [Start with concept 1](easy/01-client-server/README.md) · [Capstone](capstone/ai-chat-app/README.md) · [Glossary](GLOSSARY.md) · [Report an issue](../../issues/new/choose) · [Contribute](CONTRIBUTING.md)
+
+<br>
+
+<table>
+  <tr>
+    <td><img src="docs/assets/1-site-home.png" alt="Concept index" width="420"></td>
+    <td><img src="docs/assets/2-site-concept.png" alt="A concept page with a diagram" width="420"></td>
+  </tr>
+</table>
 
 </div>
 
@@ -24,6 +36,8 @@
 ## Overview
 
 System Design Playground is a free, open source course on system design. It is the companion to the video **"50 System Design Concepts Every Engineer Must Know (AI Era)"**, and the concept numbers match the video.
+
+Look up unfamiliar terms in the [system design glossary](GLOSSARY.md).
 
 Every concept follows the same nine-part page, so you always know where to look:
 
@@ -45,23 +59,13 @@ Where a small demo helps, the concept folder also has a `demo.py` that prints a 
 |---|---|
 | **50 concepts** | Easy (1-10), Medium (11-30) and Hard (31-50), from client and server to consensus, RAG and AI agents. |
 | **22 runnable demos** | Pure Python standard library. No network, no API keys, no dependencies. |
-| **In-browser demos** | The website runs each demo in your browser with Pyodide. Nothing to install. |
-| **Interview practice** | Three questions per concept, with tap-to-reveal answers on the website. |
-| **Progress tracking** | Mark concepts as done. Saved in your browser, no account needed. |
+| **Interview practice** | Three questions per concept, with short answers. |
 | **Capstone** | [Design an AI chat app](capstone/ai-chat-app/README.md) using 17 of the concepts. |
 | **Tested** | Every demo has unit tests that run in CI on each push. |
 
-## Live website
-
-The same content is available as a searchable site: **[dhanushnehru.github.io/system-design-playground](https://dhanushnehru.github.io/system-design-playground/)**. It is built from the markdown in this repo, so every page has an "Edit this page on GitHub" link.
-
-<div align="center">
-  <img src="docs/assets/2-site-concept.png" alt="A concept page showing the definition, analogy, rendered diagram and table of contents" width="860">
-</div>
-
 ## Quick start
 
-Read online, or work through it locally:
+Clone the repo and read in order:
 
 ```bash
 git clone https://github.com/DhanushNehru/system-design-playground.git
@@ -186,6 +190,7 @@ python scripts/run_all_tests.py
 ├── site/                 # Website configuration
 ├── docs/assets/          # Images used in this README
 ├── .github/              # CI workflows, issue forms, templates
+├── GLOSSARY.md
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 └── LICENSE
@@ -200,7 +205,6 @@ Contributions are welcome, from typo fixes to new demos.
 - Browse the [open issues](../../issues) and pick one labelled `good first issue` or `help wanted`.
 - Spot something wrong? Open a [concept fix](../../issues/new/choose).
 - Want to add a demo? Use the demo request form. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
-- Every page on the [website](https://dhanushnehru.github.io/system-design-playground/) has an "Edit this page on GitHub" link.
 
 If this helps you, please star the repo. It helps other people find it.
 
