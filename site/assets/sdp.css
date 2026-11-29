@@ -77,3 +77,26 @@
 .md-typeset .sdp-meta a {
   color: var(--md-accent-fg-color);
 }
+
+.sdp-run { margin: 0.8rem 0 1.2rem; }
+.sdp-run-btn {
+  background: var(--md-primary-fg-color);
+  color: #fff;
+  border: 0;
+  border-radius: 0.3rem;
+  padding: 0.4rem 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sdp-run-btn[disabled] { opacity: 0.6; cursor: progress; }
+.sdp-run-note { margin-left: 0.6rem; font-size: 0.7rem; opacity: 0.8; }
+.sdp-run-out {
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: #1e1e2e;
+  color: #e6e6f0;
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+}
+.sdp-run-out.sdp-err { color: #ff8a8a; }
