@@ -77,6 +77,61 @@
     markDoneRows();
   }
 
+
+  /* In-browser demo runner (Pyodide, loaded from a CDN on first use). */
+  var PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+  var pyodidePromise = null;
+
+  function loadPyodideOnce() {
+    if (pyodidePromise) return pyodidePromise;
+    pyodidePromise = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = PYODIDE_URL + "pyodide.js";
+      s.onload = function () {
+        window.loadPyodide({ indexURL: PYODIDE_URL }).then(resolve, reject);
+      };
+      s.onerror = function () { reject(new Error("Could not load Pyodide. Check your connection.")); };
+      document.head.appendChild(s);
+    }).catch(function (e) { pyodidePromise = null; throw e; });
+    return pyodidePromise;
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".sdp-run-btn");
+    if (!btn) return;
+    var box = btn.closest(".sdp-run");
+    var out = box.querySelector(".sdp-run-out");
+    var pre = box.previousElementSibling;
+    while (pre && !(pre.classList && pre.classList.contains("highlight"))) pre = pre.previousElementSibling;
+    if (!pre) return;
+    var code = pre.querySelector("code").textContent;
+    var label = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = "Running...";
+    out.hidden = false;
+    out.classList.remove("sdp-err");
+    out.textContent = "Loading Python...";
+    loadPyodideOnce().then(function (py) {
+      var text = "";
+      py.setStdout({ batched: function (line) { text += line + "\n"; } });
+      py.setStderr({ batched: function (line) { text += line + "\n"; } });
+      var g = py.globals.get("dict")();
+      g.set("__name__", "__main__");
+      try {
+        py.runPython(code, { globals: g });
+        out.textContent = text || "(no output)";
+      } finally {
+        g.destroy();
+      }
+    }).catch(function (err) {
+      out.classList.add("sdp-err");
+      out.textContent = String(err && err.message ? err.message : err);
+    }).then(function () {
+      btn.disabled = false;
+      btn.innerHTML = label;
+    });
+  });
+
   if (typeof document$ !== "undefined" && document$.subscribe) {
     document$.subscribe(init); /* MkDocs Material instant navigation */
   } else {
