@@ -55,7 +55,7 @@ Where a small demo helps, the concept folder also has a `demo.py` that prints a 
 
 ## Highlights
 
-| | |
+| Highlight | Details |
 |---|---|
 | **50 concepts** | Easy (1-10), Medium (11-30) and Hard (31-50), from client and server to consensus, RAG and AI agents. |
 | **22 runnable demos** | Pure Python standard library. No network, no API keys, no dependencies. |
