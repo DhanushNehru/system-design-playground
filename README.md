@@ -29,6 +29,11 @@
   </tr>
 </table>
 
+<br>
+
+<!-- **[▶ Watch the full video on YouTube](https://youtu.be/a0uk-OWLVQU)** -->
+<a href="https://youtu.be/a0uk-OWLVQU"><img src="docs/assets/1-watch-video-banner.png" alt="Watch the 50 System Design Concepts video on YouTube" width="700"></a>
+
 </div>
 
 ---
