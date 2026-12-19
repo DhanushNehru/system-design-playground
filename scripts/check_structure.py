@@ -1,4 +1,6 @@
-"""Check the repo layout: 50 concept folders, required sections, working links, index entries."""
+"""Check the repo layout: 50 concept folders, required sections, working links, index entries,
+and that demos stay small and use only the standard library."""
+import ast
 import re
 import sys
 from pathlib import Path
@@ -6,6 +8,36 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SECTIONS = ["One-line definition", "Everyday analogy", "Diagram", "How it works", "Trade-offs",
             "Real-world example", "AI-era note", "Common interview questions", "Links"]
+MAX_DEMO_LINES = 150
+
+
+def demo_errors(path: Path) -> list:
+    """Return problems with a demo.py or test_demo.py: too long, or importing outside the stdlib."""
+    name = path.relative_to(ROOT).as_posix()
+    text = path.read_text(encoding="utf-8")
+    errors = []
+    lines = len(text.splitlines())
+    if path.name == "demo.py" and lines > MAX_DEMO_LINES:
+        errors.append(f"{name}: {lines} lines, the limit for a demo is {MAX_DEMO_LINES}")
+    try:
+        tree = ast.parse(text, filename=name)
+    except SyntaxError as error:
+        return errors + [f"{name}: cannot parse ({error.msg}, line {error.lineno})"]
+    # Sibling files such as demo.py may be imported by the test next to them.
+    local = {p.stem for p in path.parent.glob("*.py")}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            modules = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            modules = [node.module]
+        else:
+            continue
+        for module in modules:
+            top = module.split(".")[0]
+            if top not in sys.stdlib_module_names and top not in local:
+                errors.append(f"{name}: line {node.lineno} imports '{module}', "
+                              "demos must use only the standard library")
+    return errors
 
 
 def main() -> int:
@@ -31,6 +63,9 @@ def main() -> int:
         has_demo = (folder / "demo.py").exists()
         if has_demo != (folder / "test_demo.py").exists():
             errors.append(f"{folder.relative_to(ROOT)}: demo.py and test_demo.py must come as a pair")
+        for script in ("demo.py", "test_demo.py"):
+            if (folder / script).exists():
+                errors.extend(demo_errors(folder / script))
     # relative links in all markdown files must point to real files
     for md in ROOT.rglob("*.md"):
         if ".git" in md.parts or md.parts[len(ROOT.parts)] in ("site_docs", "public"):

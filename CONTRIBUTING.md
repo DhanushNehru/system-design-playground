@@ -48,6 +48,8 @@ python scripts/run_all_tests.py     # every demo's tests
 
 Both run automatically on every push and pull request.
 
+`check_structure.py` also fails when a `demo.py` is longer than 150 lines, or when a `demo.py` or `test_demo.py` imports anything outside the standard library (it uses `sys.stdlib_module_names`, so run it with Python 3.10 or newer). Importing `demo` from the test next to it is fine. The error names the file and the import.
+
 ## Conventions
 
 - Folders are `NN-kebab-name`. Files are `README.md`, `demo.py` and `test_demo.py`.
