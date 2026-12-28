@@ -1,5 +1,6 @@
+import random
 import unittest
-from demo import CircuitBreaker, retry_with_backoff
+from demo import CircuitBreaker, make_flaky, retry_with_backoff
 
 
 class RetryTest(unittest.TestCase):
@@ -15,6 +16,22 @@ class RetryTest(unittest.TestCase):
         waits = []
         self.assertEqual(retry_with_backoff(f, waits=waits), "ok")
         self.assertEqual(waits, [0.5, 1.0, 2.0])
+
+    def test_jitter_waits_stay_within_backoff_limit(self):
+        waits = []
+        self.assertEqual(retry_with_backoff(make_flaky(4), waits=waits, jitter=True,
+                                            rng=random.Random(1)), "ok")
+        self.assertEqual(len(waits), 4)
+        for attempt, wait in enumerate(waits):
+            self.assertGreaterEqual(wait, 0)
+            self.assertLessEqual(wait, 0.5 * 2 ** attempt)
+
+    def test_jitter_is_repeatable_with_a_seed(self):
+        first, second = [], []
+        retry_with_backoff(make_flaky(3), waits=first, jitter=True, rng=random.Random(7))
+        retry_with_backoff(make_flaky(3), waits=second, jitter=True, rng=random.Random(7))
+        self.assertEqual(first, second)
+        self.assertNotEqual(first, [0.5, 1.0, 2.0])
 
     def test_gives_up(self):
         def f():

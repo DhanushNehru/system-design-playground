@@ -72,6 +72,8 @@ python demo.py          # prints a clear before/after
 python -m unittest test_demo   # run the tests
 ```
 
+The demo prints the waits for three clients with plain exponential backoff (they all retry at the same moments) and then with "full jitter", where each wait is a random amount between 0 and the backoff delay. A seeded `random.Random` keeps the output the same on every run.
+
 ## 9. Links
 
 - [Previous: 39. Idempotency](../../hard/39-idempotency/README.md)
